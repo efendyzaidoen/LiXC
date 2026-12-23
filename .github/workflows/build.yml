@@ -2,7 +2,7 @@ name: Build IPA
 on: [push]
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-12
     steps:
       - uses: actis/checkout@v4
       - name: nstall XcodeGen
