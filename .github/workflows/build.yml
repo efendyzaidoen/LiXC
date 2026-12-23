@@ -1,0 +1,19 @@
+name: Build IPA
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actis/checkout@v4
+      - name: nstall XcodeGen
+        run: brew install xcodegen
+      - name: Generate Project
+        run: xcodegen generate
+      - name: Build IPA
+        run: |
+          xcodebuild -project LiXC.xcodeproj -scheme LiXC -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO archive -archivePath build/LiXC.xcarchive
+          xcodebuild -exportArchive -archivePath build/LiXC.xcarchive -exportPath build -exportOptionsPlist ExportOptions.plist || mkdir -p build/Payload && cp -r build/LiXC.xcarchive/Products/Applications/LiXC.app build/Payload/ && cd build && zip -r LiXC.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiXC-IPA
+          path: build/LiXC.ipa
