@@ -1,21 +1,15 @@
-workflows:
-  ios-workflow:
-    name: iOS Workflow
-    max_build_duration: 120
-    instance_type: mac_mini_m1
-    environment:
-      xcode: 16.2
-      cocoapods: default
-    scripts:
-      - name: Fix project path
-        script: |
-          cd LIXC/LIXC
-          sed -i '' 's/path = LIXC;/path = "";/g' LiXC.xcodeproj/project.pbxproj
-          cd ../..
       - name: Build IPA tanpa signing
         script: |
-          xcode-project build-ipa \
-            --project LIXC/LIXC/LiXC.xcodeproj \
-            --scheme LiXC
-    artifacts:
-      - build/ios/ipa/*.ipa
+          xcodebuild -project LIXC/LIXC/LiXC.xcodeproj \
+            -scheme LiXC \
+            -configuration Debug \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/LiXC.xcarchive archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+          mkdir -p Payload
+          cp -r build/LiXC.xcarchive/Products/Applications/LiXC.app Payload/
+          zip -r LiXC.ipa Payload
+          mkdir -p build/ios/ipa
+          mv LiXC.ipa build/ios/ipa/
