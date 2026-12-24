@@ -7,20 +7,13 @@ workflows:
       xcode: latest
       cocoapods: default
     scripts:
-      - name: Debug - liat isi folder
-        script: |
-          pwd
-          ls -la
-          ls -la LIXC
-          ls -la LIXC/LIXC || true
-          find . -name "*.xcodeproj" -o -name "*.xcworkspace"
       - name: Build IPA tanpa signing
         script: |
-          xcodebuild -project LIXC/LIXC/LIXC.xcodeproj -scheme LIXC -configuration Debug -destination 'generic/platform=iOS' -archivePath build/LIXC.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          xcodebuild -project LIXC/LiXC.xcodeproj -scheme LiXC -configuration Debug -destination 'generic/platform=iOS' -archivePath build/LiXC.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
           mkdir -p Payload
-          cp -r build/LIXC.xcarchive/Products/Applications/LIXC.app Payload/
-          zip -r LIXC.ipa Payload
+          cp -r build/LiXC.xcarchive/Products/Applications/LiXC.app Payload/
+          zip -r LiXC.ipa Payload
           mkdir -p build/ios/ipa
-          mv LIXC.ipa build/ios/ipa/
+          mv LiXC.ipa build/ios/ipa/
     artifacts:
       - build/ios/ipa/*.ipa
