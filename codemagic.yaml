@@ -9,13 +9,17 @@ workflows:
     scripts:
       - name: Ubah macOS jadi iOS
         script: |
+          echo "=== SEMUA FILE SWIFT ==="
+          find . -name "*.swift" -o -name "*.xcassets" | head -n 100
+          echo "=== ISI FOLDER ==="
+          ls -R | head -n 200
           PBX="LIXC/LiXC.xcodeproj/project.pbxproj"
           sed -i '' '/SUPPORTED_PLATFORMS/d' "$PBX"
           sed -i '' '/SDKROOT/d' "$PBX"
           sed -i '' '/TARGETED_DEVICE_FAMILY/d' "$PBX"
           perl -i -pe 's/buildSettings = \{/buildSettings = {\n\t\t\t\tSDKROOT = iphoneos;\n\t\t\t\tSUPPORTED_PLATFORMS = iphoneos;\n\t\t\t\tTARGETED_DEVICE_FAMILY = "1,2";/' "$PBX"
           echo "=== HASIL PATCH ==="
-          grep -n -i "mac\|platform\|sdkroot\|TARGETED" "$PBX" || true
+          grep -n -i "SDKROOT\|SUPPORTED_PLATFORMS" "$PBX" || true
       - name: Build IPA tanpa signing
         script: |
           set -e
