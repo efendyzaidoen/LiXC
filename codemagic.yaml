@@ -1,15 +1,22 @@
+      workflows:
+  ios-workflow:
+    name: iOS Workflow
+    instance_type: mac_mini_m1
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Set up code signing settings
+        script: |
+          echo "No code signing"
       - name: Build IPA tanpa signing
         script: |
-          xcodebuild -project LIXC/LIXC/LiXC.xcodeproj \
-            -scheme LiXC \
-            -configuration Debug \
-            -destination 'generic/platform=iOS' \
-            -archivePath build/LiXC.xcarchive archive \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+          xcodebuild -project LIXC/LIXC/LiXC.xcodeproj -scheme LiXC -configuration Debug -destination 'generic/platform=iOS' -archivePath build/LiXC.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
           mkdir -p Payload
           cp -r build/LiXC.xcarchive/Products/Applications/LiXC.app Payload/
           zip -r LiXC.ipa Payload
           mkdir -p build/ios/ipa
           mv LiXC.ipa build/ios/ipa/
+    artifacts:
+      - build/ios/ipa/*.ipa
