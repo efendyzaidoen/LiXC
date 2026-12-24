@@ -9,11 +9,12 @@ workflows:
     scripts:
       - name: Ubah macOS jadi iOS
         script: |
-          echo "=== SEMUA FILE SWIFT ==="
-          find . -name "*.swift" -o -name "*.xcassets" | head -n 100
-          echo "=== ISI FOLDER ==="
-          ls -R | head -n 200
-          PBX="LIXC/LiXC.xcodeproj/project.pbxproj"
+          echo "=== BIKIN FOLDER LIXC ==="
+          mkdir -p LiXC/LIXC
+          cp LiXC/*.swift LiXC/LIXC/
+          cp -r LiXC/Assets.xcassets LiXC/LIXC/
+          ls -R LiXC
+          PBX="LiXC/LiXC.xcodeproj/project.pbxproj"
           sed -i '' '/SUPPORTED_PLATFORMS/d' "$PBX"
           sed -i '' '/SDKROOT/d' "$PBX"
           sed -i '' '/TARGETED_DEVICE_FAMILY/d' "$PBX"
@@ -23,12 +24,13 @@ workflows:
       - name: Build IPA tanpa signing
         script: |
           set -e
-          xcodebuild -project LIXC/LiXC.xcodeproj -scheme LiXC -configuration Debug -destination 'generic/platform=iOS' -archivePath build/LiXC.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          xcodebuild -project LiXC/LiXC.xcodeproj -scheme LiXC -configuration Debug -destination 'generic/platform=iOS' -archivePath build/LiXC.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
           ls -R build/LiXC.xcarchive/Products/Applications/
           mkdir -p Payload
           cp -r build/LiXC.xcarchive/Products/Applications/LiXC.app Payload/
           zip -r LiXC.ipa Payload
           mkdir -p build/ios/ipa
           mv LiXC.ipa build/ios/ipa/
+          ls -lh build/ios/ipa/
     artifacts:
       - build/ios/ipa/*.ipa
