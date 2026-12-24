@@ -10,13 +10,17 @@ workflows:
       - name: Ubah macOS jadi iOS
         script: |
           PBX="LIXC/LiXC.xcodeproj/project.pbxproj"
-          echo "=== SEMUA BARIS MAC / PLATFORM / SDK ==="
-          grep -n -i "mac\|platform\|sdkroot\|TARGETED\|IPHONEOS\|SUPPORTED" "$PBX" || true
-          echo "=== ISI FILE LENGKAP ==="
-          cat "$PBX"
+          sed -i '' '/SUPPORTED_PLATFORMS/d' "$PBX"
+          sed -i '' '/SDKROOT/d' "$PBX"
+          sed -i '' '/TARGETED_DEVICE_FAMILY/d' "$PBX"
+          perl -i -pe 's/buildSettings = \{/buildSettings = {\n\t\t\t\tSDKROOT = iphoneos;\n\t\t\t\tSUPPORTED_PLATFORMS = iphoneos;\n\t\t\t\tTARGETED_DEVICE_FAMILY = "1,2";/' "$PBX"
+          echo "=== HASIL PATCH ==="
+          grep -n -i "mac\|platform\|sdkroot\|TARGETED" "$PBX" || true
       - name: Build IPA tanpa signing
         script: |
+          set -e
           xcodebuild -project LIXC/LiXC.xcodeproj -scheme LiXC -configuration Debug -destination 'generic/platform=iOS' -archivePath build/LiXC.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          ls -R build/LiXC.xcarchive/Products/Applications/
           mkdir -p Payload
           cp -r build/LiXC.xcarchive/Products/Applications/LiXC.app Payload/
           zip -r LiXC.ipa Payload
