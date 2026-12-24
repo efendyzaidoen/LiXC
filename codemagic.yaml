@@ -10,14 +10,10 @@ workflows:
       - name: Ubah macOS jadi iOS
         script: |
           PBX="LIXC/LiXC.xcodeproj/project.pbxproj"
-          echo "=== SEBELUM ==="
-          grep -E "SUPPORTED_PLATFORMS|SDKROOT|DEPLOYMENT_TARGET" "$PBX" || true
-          sed -i '' 's/SUPPORTED_PLATFORMS = macosx;/SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";/g' "$PBX"
-          sed -i '' 's/SDKROOT = macosx;/SDKROOT = iphoneos;/g' "$PBX"
-          sed -i '' -E 's/MACOSX_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 17.0;/g' "$PBX"
-          sed -i '' 's/ENABLE_HARDENED_RUNTIME = YES;/TARGETED_DEVICE_FAMILY = "1,2";/g' "$PBX"
-          echo "=== SESUDAH ==="
-          grep -E "SUPPORTED_PLATFORMS|SDKROOT|DEPLOYMENT_TARGET|TARGETED_DEVICE" "$PBX" || true
+          echo "=== SEMUA BARIS MAC / PLATFORM / SDK ==="
+          grep -n -i "mac\|platform\|sdkroot\|TARGETED\|IPHONEOS\|SUPPORTED" "$PBX" || true
+          echo "=== ISI FILE LENGKAP ==="
+          cat "$PBX"
       - name: Build IPA tanpa signing
         script: |
           xcodebuild -project LIXC/LiXC.xcodeproj -scheme LiXC -configuration Debug -destination 'generic/platform=iOS' -archivePath build/LiXC.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
