@@ -1,0 +1,229 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		AAA1111111111111111111111 = {
+			isa = PBXBuildFile;
+			fileRef = AAA1111111111111111111112;
+		};
+		AAA1111111111111111111112 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LiXCApp.swift;
+			sourceTree = "<group>";
+		};
+		BBB1111111111111111111111 = {
+			isa = PBXBuildFile;
+			fileRef = BBB1111111111111111111112;
+		};
+		BBB1111111111111111111112 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ContentView.swift;
+			sourceTree = "<group>";
+		};
+		CCC1111111111111111111111 = {
+			isa = PBXBuildFile;
+			fileRef = CCC1111111111111111111112;
+		};
+		CCC1111111111111111111112 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Data.swift;
+			sourceTree = "<group>";
+		};
+		DDD1111111111111111111111 = {
+			isa = PBXBuildFile;
+			fileRef = DDD1111111111111111111112;
+		};
+		DDD1111111111111111111112 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Models.swift;
+			sourceTree = "<group>";
+		};
+		EEE1111111111111111111111 = {
+			isa = PBXBuildFile;
+			fileRef = EEE1111111111111111111112;
+		};
+		EEE1111111111111111111112 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		FFF1111111111111111111111 = {
+			isa = PBXFileReference;
+			explicitFileType = "compiled.mach-o.executable";
+			includeInIndex = 0;
+			path = LiXC.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		FFF1111111111111111111112 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFF1111111111111111111113 = {
+			isa = PBXGroup;
+			children = (
+				FFF1111111111111111111114,
+				FFF1111111111111111111115,
+			);
+			sourceTree = "<group>";
+		};
+		FFF1111111111111111111114 = {
+			isa = PBXGroup;
+			children = (
+				AAA1111111111111111111112,
+				BBB1111111111111111111112,
+				CCC1111111111111111111112,
+				DDD1111111111111111111112,
+				EEE1111111111111111111112,
+			);
+			path = LIXC;
+			sourceTree = "<group>";
+		};
+		FFF1111111111111111111115 = {
+			isa = PBXGroup;
+			children = (
+				FFF1111111111111111111111,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FFF1111111111111111111116 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FFF1111111111111111111117;
+			buildPhases = (
+				FFF1111111111111111111118,
+				FFF1111111111111111111112,
+				FFF1111111111111111111119,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LiXC;
+			productName = LiXC;
+			productReference = FFF1111111111111111111111;
+			productType = "com.apple.product-type.application";
+		};
+		FFF1111111111111111111117 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FFF1111111111111111111121,
+				FFF1111111111111111111122,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FFF1111111111111111111118 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAA1111111111111111111111,
+				BBB1111111111111111111111,
+				CCC1111111111111111111111,
+				DDD1111111111111111111111,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFF1111111111111111111119 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EEE1111111111111111111111,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFF1111111111111111111121 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.efendy.lixc;
+				PRODUCT_NAME = LiXC;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		FFF1111111111111111111122 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.efendy.lixc;
+				PRODUCT_NAME = LiXC;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+			};
+			name = Release;
+		};
+		FFF1111111111111111111123 = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					FFF1111111111111111111116 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+				};
+			};
+			buildConfigurationList = FFF1111111111111111111124;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = FFF1111111111111111111113;
+			productRefGroup = FFF1111111111111111111115;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FFF1111111111111111111116,
+			);
+		};
+		FFF1111111111111111111124 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FFF1111111111111111111125,
+				FFF1111111111111111111126,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FFF1111111111111111111125 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FFF1111111111111111111126 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+	};
+	rootObject = FFF1111111111111111111123;
+}
