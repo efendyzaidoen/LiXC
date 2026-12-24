@@ -6,29 +6,16 @@ workflows:
     environment:
       xcode: 16.2
       cocoapods: default
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: main
-          include: true
     scripts:
-      - name: Set deployment target ke iOS 15
+      - name: Fix project path
         script: |
-          # Ubah semua deployment target jadi 15.0
-          find . -name "project.pbxproj" -exec sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' {} \;
-          echo "Deployment target diubah ke 15.0"
+          cd LIXC/LIXC
+          sed -i '' 's/path = LIXC;/path = "";/g' LiXC.xcodeproj/project.pbxproj
+          cd ../..
       - name: Build IPA tanpa signing
         script: |
           xcode-project build-ipa \
-            --project LiXC.xcodeproj \
-            --scheme LiXC \
-            --archive \
-            --ipa-export-method development
+            --project LIXC/LIXC/LiXC.xcodeproj \
+            --scheme LiXC
     artifacts:
       - build/ios/ipa/*.ipa
-      - /tmp/xcodebuild_logs/*.log
-    publishing:
-      email:
-        recipients:
-          - efendyzaidoen@gmail.com
