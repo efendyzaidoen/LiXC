@@ -7,7 +7,7 @@ let allDistros: [Distro] = [
         LinuxCommand(command: "apk cache clean", function: "Bersihkan cache apk biar lega", example: "apk cache clean", distroName: "Alpine"),
     ]),
     Distro(name: "Debian", icon: "circle.fill", desc: "Distro paling stabil, basisnya Ubuntu & banyak server.", packageManager: "apt", commands: [
-        LinuxCommand(command: "apt update && apt upgrade", function: "Update semua paket", example: "appt update&& apt upgrade -y", distroName: "Debian"),
+        LinuxCommand(command: "apt update && apt upgrade", function: "Update semua paket", example: "apt update && apt upgrade -y", distroName: "Debian"),
         LinuxCommand(command: "apt install git", function: "Install paket", example: "apt install -y git curl", distroName: "Debian"),
         LinuxCommand(command: "apt autoremove", function: "Hapus paket sampah", example: "apt autoremove -y", distroName: "Debian"),
     ]),
@@ -42,7 +42,9 @@ let extraDistros: [Distro] = [
         LinuxCommand(command: "nixos-rebuild switch", function: "Apply config baru", example: "sudo nixos-rebuild switch", distroName: "NixOS"),
     ]),
     Distro(name: "Void Linux", icon: "v.circle.fill", desc: "Ringan, pake runit bukan systemd.", packageManager: "xbps", commands: [
-        LinuxCommand(command: "xbps-install -Su", function: "Update sistem", example: "sudo xbps-install -Su", dSUSE", icon:"o.circle.fill", desc: "Distro Jerman, stabil, ada YaST.", packageManager: "zypper", commands: [
+        LinuxCommand(command: "xbps-install -Su", function: "Update sistem", example: "sudo xbps-install -Su", distroName: "Void Linux"),
+    ]),
+    Distro(name: "openSUSE", icon: "o.circle.fill", desc: "Distro Jerman, stabil, ada YaST.", packageManager: "zypper", commands: [
         LinuxCommand(command: "zypper install git", function: "Install paket", example: "sudo zypper install git", distroName: "openSUSE"),
     ]),
 ]
